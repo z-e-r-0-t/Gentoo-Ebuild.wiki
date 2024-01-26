@@ -3,6 +3,7 @@ This is WIP/Dev/whatever you like to name it
 - things may break
 - always have a backup
 - not recommended for production
+- testing was performed on empty default Gentoo installation (upgrades of existing installations might be troublesome, depending on existing setup)
 - ...
 
 # Concept
@@ -15,41 +16,44 @@ This is WIP/Dev/whatever you like to name it
 
 # Limitations
 - Only tested with profile `default/linux/amd64/17.1` (-> e.g. no systemd support yet/untested/no config)
+- Webinstaller will still use defaults in input fields not respecting USE flags (choose values corresponding to previously selected USE flags)
 - v9999 might not contain configurations/dependencies/... required by latest Froxlor commits
-    - e.g. v9999 / Froxlor v2.X (main branch): rspamd
+    - e.g. v9999 / Froxlor v2.X (main branch): rspamd dependencies missing + untested
 - Untested features:
     - lighttpd (sry deprecated, anyone actually using + got time to test?)
     - PowerDNS with BIND backend
 
 # Usage
-1. Emerge eselect-repository, git
+1. Read this document from top to bottom without actually applying any changes to any system
+   - Why? It might save you a lot of time in the end ;)
+2. Emerge eselect-repository, git
 	```
 	emerge --sync && emerge -avj --noreplace app-eselect/eselect-repository dev-vcs/git
 	```
-2. Add repository
+3. Add repository
 	```
 	eselect repository add froxlor git https://github.com/sro0/Gentoo-Ebuild.git
 	```
-3. Sync repository
+4. Sync repository
 	```
 	emaint sync --repo froxlor
 	```
-4. Add `www-apps/froxlor`, `sys-auth/libnss-extrausers`, `net-analyzer/goaccess` to accepted keywords
+5. Add `www-apps/froxlor`, `sys-auth/libnss-extrausers`, `net-analyzer/goaccess` to accepted keywords
 	```
 	echo ">=www-apps/froxlor-2.1.0 **" >> /etc/portage/package.accept_keywords/froxlor
 	echo ">=sys-auth/libnss-extrausers-0.6 **" >> /etc/portage/package.accept_keywords/froxlor
 	echo "net-analyzer/goaccess **" >> /etc/portage/package.accept_keywords/froxlor
 	```
-5. Emerge Froxlor
-    - adjust default USE flags of Froxlor ebuild if you want to
-    - might require additional USE changes (e.g. use `emerge --autounmask-write ...`, `dispatch-conf` or manually add required USE changes to e.g. `/etc/portage/package.use/froxlor`)
+6. Emerge Froxlor
 	```
 	emerge -avj www-apps/froxlor
 	```
-6. Proceed with installation according to ebuild output in console
+    - adjust default USE flags of Froxlor ebuild if you want to
+    - might require additional USE changes (e.g. use `emerge --autounmask-write ...`, `dispatch-conf` or manually add required USE changes to e.g. `/etc/portage/package.use/froxlor`)
+7. Proceed with installation according to ebuild output in console
      - Run `dispatch-conf` to apply required config changes (ebuild comes with default configs to make webinstaller work)
      - Start/restart required services (e.g. apache, php-fpm, mariadb, ... depending on your USE flags)
-     - continue with: https://docs.froxlor.org/latest/general/installation/tarball.html#_3-create-privileged-database-user
+     - continue with: https://docs.froxlor.org/latest/general/installation/tarball.html#_3-create-privileged-database-user, webinstaller, service configuration, ...
 
 # Optional stuff
 ## PHP USE flags
