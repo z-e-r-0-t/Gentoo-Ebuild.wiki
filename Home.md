@@ -55,7 +55,8 @@ This is WIP/Dev/whatever you like to name it
      - Start/restart required services (e.g. apache, php-fpm, mariadb, ... depending on your USE flags)
      - continue with: https://docs.froxlor.org/latest/general/installation/tarball.html#_3-create-privileged-database-user, webinstaller, service configuration, ...
 
-# Optional stuff
+# Misc
+
 ## PHP USE flags
 - This ebuild only ensures basic USE flags for PHP in order to make Froxlor work
 - You might consider adding these too:
@@ -63,3 +64,11 @@ This is WIP/Dev/whatever you like to name it
     - `pcntl` (parallel execution of jobs with Froxlor)
 - Manually emerge `dev-php/pecl-gnupg` for encrypted data dump support with Froxlor
 
+## Feedback / Contribution / ...
+- YES PLEASE
+- Git branches you might like:
+    - https://github.com/sro0/Gentoo-Ebuild/tree/dev (dev for ebuild)
+    - https://github.com/sro0/Froxlor/tree/gentoo_xml (.xml dev for Gentoo)
+- How to contribute:
+    - Default GitHub stuff (Issue, Pull Request, ...)
+    - PM me on Discord zer0t / zer0t#9267 (Froxlor development channel might be another possibility)
