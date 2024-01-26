@@ -1,0 +1,61 @@
+# Intro
+This is WIP/Dev/whatever you like to name it
+- things may break
+- always have a backup
+- not recommended for production
+- ...
+
+# Concept
+- Ebuild will take care of dependencies required to use [Froxlor](https://github.com/Froxlor/Froxlor)
+- USE flags of this ebuild can be used to install dependencies for optional features
+  - Configuration inside Froxlor will still be necessary in most cases
+- Ebuild/emerge won't overwrite any possible shared config files (e.g. existing apache configuration), but instead make use of `CONFIG_PROTECT` / [dispatch-conf](https://wiki.gentoo.org/wiki/Dispatch-conf)
+  - However Froxlor service configuration or cron jobs may overwrite config files without honoring `CONFIG_PROTECT`
+- There will be no "How to use Gentoo" guide. You should know Gentoo basics or start reading official Gentoo documentation (https://www.gentoo.org/get-started/, https://wiki.gentoo.org, ...) before using this ebuild.
+
+# Limitations
+- Only tested with profile `default/linux/amd64/17.1` (-> e.g. no systemd support yet/untested/no config)
+- v9999 might not contain configurations/dependencies/... required by latest Froxlor commits
+    - e.g. v9999 / Froxlor v2.X (main branch): rspamd
+- Untested features:
+    - lighttpd (sry deprecated, anyone actually using + got time to test?)
+    - PowerDNS with BIND backend
+
+# Usage
+1. Emerge eselect-repository, git
+	```
+	emerge --sync && emerge -avj --noreplace app-eselect/eselect-repository dev-vcs/git
+	```
+2. Add repository
+	```
+	eselect repository add froxlor git https://github.com/sro0/Gentoo-Ebuild.git
+	```
+3. Sync repository
+	```
+	emaint sync --repo froxlor
+	```
+4. Add `www-apps/froxlor`, `sys-auth/libnss-extrausers`, `net-analyzer/goaccess` to accepted keywords
+	```
+	echo ">=www-apps/froxlor-2.1.0 **" >> /etc/portage/package.accept_keywords/froxlor
+	echo ">=sys-auth/libnss-extrausers-0.6 **" >> /etc/portage/package.accept_keywords/froxlor
+	echo "net-analyzer/goaccess **" >> /etc/portage/package.accept_keywords/froxlor
+	```
+5. Emerge Froxlor
+    - adjust default USE flags of Froxlor ebuild if you want to
+    - might require additional USE changes (e.g. use `emerge --autounmask-write ...`, `dispatch-conf` or manually add required USE changes to e.g. `/etc/portage/package.use/froxlor`)
+	```
+	emerge -avj www-apps/froxlor
+	```
+6. Proceed with installation according to ebuild output in console
+     - Run `dispatch-conf` to apply required config changes (ebuild comes with default configs to make webinstaller work)
+     - Start/restart required services (e.g. apache, php-fpm, mariadb, ... depending on your USE flags)
+     - continue with: https://docs.froxlor.org/latest/general/installation/tarball.html#_3-create-privileged-database-user
+
+# Optional stuff
+## PHP USE flags
+- This ebuild only ensures basic USE flags for PHP in order to make Froxlor work
+- You might consider adding these too:
+    - `argon2` (better password hashing with Froxlor)
+    - `pcntl` (parallel execution of jobs with Froxlor)
+- Manually emerge `dev-php/pecl-gnupg` for encrypted data dump support with Froxlor
+
