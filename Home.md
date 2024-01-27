@@ -26,7 +26,7 @@ This is WIP/Dev/whatever you like to name it
 # Usage
 1. Read this document from top to bottom without actually applying any changes to any system
    - Why? It might save you a lot of time in the end ;)
-2. Emerge eselect-repository, git
+2. Sync main repo and emerge `eselect-repository`, `git`
 	```
 	emerge --sync && emerge -avj --noreplace app-eselect/eselect-repository dev-vcs/git
 	```
@@ -34,7 +34,7 @@ This is WIP/Dev/whatever you like to name it
 	```
 	eselect repository add froxlor git https://github.com/sro0/Gentoo-Ebuild.git
 	```
-4. Sync repository
+4. Sync Froxlor ebuild repository
 	```
 	emaint sync --repo froxlor
 	```
