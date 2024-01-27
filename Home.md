@@ -42,7 +42,7 @@ This is WIP/Dev/whatever you like to name it
 	```
 	echo ">=www-apps/froxlor-2.1.0 **" >> /etc/portage/package.accept_keywords/froxlor
 	echo ">=sys-auth/libnss-extrausers-0.6 **" >> /etc/portage/package.accept_keywords/froxlor
-	echo "net-analyzer/goaccess **" >> /etc/portage/package.accept_keywords/froxlor
+	echo "<net-analyzer/goaccess-9999 **" >> /etc/portage/package.accept_keywords/froxlor
 	```
 6. Emerge Froxlor
 	```
