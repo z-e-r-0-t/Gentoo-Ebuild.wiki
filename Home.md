@@ -16,7 +16,6 @@ This is WIP/Dev/whatever you like to name it
 
 # Limitations
 - Only tested with profile `default/linux/amd64/17.1` (-> e.g. no systemd support yet/untested/no config)
-- Webinstaller will still use defaults in input fields not respecting USE flags (choose values corresponding to previously selected USE flags)
 - v9999 might not contain configurations/dependencies/... required by latest Froxlor commits
     - e.g. v9999 / Froxlor v2.X (main branch): rspamd dependencies missing + untested
 - Untested features:
