@@ -16,7 +16,6 @@ This is WIP/Dev/whatever you like to name it
 - There will be no "How to use Gentoo" guide. You should know Gentoo basics or start reading official Gentoo documentation (https://www.gentoo.org/get-started/, https://wiki.gentoo.org, ...) before using this ebuild.
 
 # Limitations
-- Only tested with profile `default/linux/amd64/17.1` (-> e.g. no systemd support yet/untested/no config)
 - v9999 might not contain configurations/dependencies/... required by latest Froxlor commits
     - e.g. v9999 / Froxlor v2.X (main branch): rspamd dependencies missing + untested
 - Untested features:
