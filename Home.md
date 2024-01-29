@@ -9,6 +9,7 @@ This is WIP/Dev/whatever you like to name it
 # Concept
 - Ebuild will take care of dependencies required to use [Froxlor](https://github.com/Froxlor/Froxlor)
 - Ebuild will **not** take care of starting/restarting services or register services for autostart
+  - But Froxlor itself during service configuration will do this
 - USE flags of this ebuild can be used to install/ensure dependencies for optional features
   - Configuration inside Froxlor will still be necessary in most cases
 - Ebuild/emerge honor `CONFIG_PROTECT` -> you have to manually resolve config file conflicts (e.g. for apache) by using appropriate tool like [dispatch-conf](https://wiki.gentoo.org/wiki/Dispatch-conf)
@@ -29,21 +30,17 @@ This is WIP/Dev/whatever you like to name it
 	```
 	emerge --sync && emerge -avj --noreplace app-eselect/eselect-repository dev-vcs/git
 	```
-3. Add repository
+3. Add repository and sync it
 	```
-	eselect repository add froxlor git https://github.com/sro0/Gentoo-Ebuild.git
+	eselect repository add froxlor git https://github.com/sro0/Gentoo-Ebuild.git && emaint sync --repo froxlor
 	```
-4. Sync Froxlor ebuild repository
-	```
-	emaint sync --repo froxlor
-	```
-5. Add `www-apps/froxlor`, `sys-auth/libnss-extrausers`, `net-analyzer/goaccess` to accepted keywords
+4. Add `www-apps/froxlor`, `sys-auth/libnss-extrausers`, `net-analyzer/goaccess` to accepted keywords
 	```
 	echo ">=www-apps/froxlor-2.1.0 **" >> /etc/portage/package.accept_keywords/froxlor
 	echo ">=sys-auth/libnss-extrausers-0.6 **" >> /etc/portage/package.accept_keywords/froxlor
 	echo "<net-analyzer/goaccess-9999 **" >> /etc/portage/package.accept_keywords/froxlor
 	```
-6. Emerge Froxlor
+5. Emerge Froxlor
 	```
 	emerge -avj www-apps/froxlor
 	```
