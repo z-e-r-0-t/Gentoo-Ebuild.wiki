@@ -8,8 +8,7 @@ This is WIP/Dev/whatever you like to name it
 
 # Concept
 - Ebuild will take care of dependencies required to use [Froxlor](https://github.com/Froxlor/Froxlor)
-- Ebuild will **not** take care of starting/restarting services or register services for autostart
-  - But Froxlor itself during service configuration will do this
+- Ebuild / Froxlor will **not** take care of starting/restarting services or register services for autostart
 - USE flags of this ebuild can be used to install/ensure dependencies for optional features
   - Configuration inside Froxlor will still be necessary in most cases
 - Ebuild/emerge honor `CONFIG_PROTECT` -> you have to manually resolve config file conflicts (e.g. for apache) by using appropriate tool like [dispatch-conf](https://wiki.gentoo.org/wiki/Dispatch-conf)
