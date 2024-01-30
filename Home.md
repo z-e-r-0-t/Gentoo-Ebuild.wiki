@@ -32,7 +32,8 @@ This is WIP/Dev/whatever you like to name it
 	```
 3. Add repository and sync it
 	```
-	eselect repository add froxlor git https://github.com/sro0/Gentoo-Ebuild.git && emaint sync --repo froxlor
+	eselect repository add froxlor git https://github.com/sro0/Gentoo-Ebuild.git \
+	&& emaint sync --repo froxlor
 	```
 4. Add `www-apps/froxlor`, `sys-auth/libnss-extrausers`, `net-analyzer/goaccess` to accepted keywords
 	```
