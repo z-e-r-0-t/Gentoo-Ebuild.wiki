@@ -17,7 +17,6 @@ This is WIP/Dev/whatever you like to name it
 
 # Limitations
 - v9999 might not contain configurations/dependencies/... required by latest Froxlor commits
-    - e.g. v9999 / Froxlor v2.X (main branch): rspamd untested
 - Untested features:
     - lighttpd (sry deprecated, anyone actually using + got time to test?)
     - PowerDNS with BIND backend
