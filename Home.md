@@ -1,11 +1,3 @@
-# Intro
-This is WIP/Dev/whatever you like to name it
-- things may break
-- always have a backup
-- not recommended for production
-- testing was performed on empty default Gentoo installation (upgrades of existing installations might be troublesome, depending on existing setup)
-- ...
-
 # Concept
 - Ebuild will take care of dependencies required to use [Froxlor](https://github.com/Froxlor/Froxlor)
 - Ebuild / Froxlor will **not** take care of starting/restarting services or register services for autostart
