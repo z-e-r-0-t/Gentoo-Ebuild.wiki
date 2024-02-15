@@ -54,8 +54,8 @@
 ## Feedback / Contribution / ...
 - YES PLEASE
 - Git branches you might like:
-    - https://github.com/sro0/Gentoo-Ebuild/tree/dev (dev for ebuild)
-    - https://github.com/sro0/Froxlor/tree/gentoo_xml (.xml dev for Gentoo)
+    - https://github.com/ze-r0t/Gentoo-Ebuild/tree/dev (dev for ebuild)
+    - https://github.com/ze-r0t/Froxlor/tree/gentoo_xml (.xml dev for Gentoo)
 - How to contribute:
     - Default GitHub stuff (Issue, Pull Request, ...)
     - PM me on Discord zer0t / zer0t#9267 (Froxlor development channel might be another possibility)
