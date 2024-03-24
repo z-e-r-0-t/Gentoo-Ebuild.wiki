@@ -22,7 +22,7 @@
 	```
 3. Add repository and sync it
 	```
-	eselect repository add froxlor git https://github.com/sro0/Gentoo-Ebuild.git \
+	eselect repository add froxlor git https://github.com/z-e-r-0-t/Gentoo-Ebuild.git \
 	&& emaint sync --repo froxlor
 	```
 4. Add `www-apps/froxlor`, `sys-auth/libnss-extrausers`, `net-analyzer/goaccess` to accepted keywords
@@ -54,8 +54,8 @@
 ## Feedback / Contribution / ...
 - YES PLEASE
 - Git branches you might like:
-    - https://github.com/ze-r0t/Gentoo-Ebuild/tree/dev (dev for ebuild)
-    - https://github.com/ze-r0t/Froxlor/tree/gentoo_xml (.xml dev for Gentoo)
+    - https://github.com/z-e-r-0-t/Gentoo-Ebuild/tree/dev (dev for ebuild)
+    - https://github.com/z-e-r-0-t/Froxlor/tree/gentoo_xml (.xml dev for Gentoo)
 - How to contribute:
     - Default GitHub stuff (Issue, Pull Request, ...)
     - PM me on Discord zer0t / zer0t#9267 (Froxlor development channel might be another possibility)
