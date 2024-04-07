@@ -31,12 +31,18 @@
 	echo ">=sys-auth/libnss-extrausers-0.6 **" >> /etc/portage/package.accept_keywords/froxlor
 	echo "<net-analyzer/goaccess-9999 **" >> /etc/portage/package.accept_keywords/froxlor
 	```
-5. Emerge Froxlor
+5. Adjust Froxlor + dependencies use flags
+	- Check packages that will be emerged + required USE flag changes: `emerge -pv www-apps/froxlor`
+	- Actual USE flags depend on your preferences
+	- Default USE flag changes required
+	```
+	echo "www-servers/apache apache2_modules_proxy apache2_modules_proxy_fcgi suexec" >> /etc/portage/package.use/froxlor
+	echo "net-ftp/proftpd mysql softquota" >> /etc/portage/package.use/froxlor
+	```
+6. Emerge Froxlor
 	```
 	emerge -avj www-apps/froxlor
 	```
-    - adjust default USE flags of Froxlor ebuild if you want to
-    - might require additional USE changes (e.g. use `emerge --autounmask-write ...`, `dispatch-conf` or manually add required USE changes to e.g. `/etc/portage/package.use/froxlor`)
 7. Proceed with installation according to ebuild output in console
      - Run `dispatch-conf` to apply required config changes (ebuild comes with default configs to make webinstaller work)
      - Start/restart required services (e.g. apache, php-fpm, mariadb, ... depending on your USE flags)
